@@ -1,0 +1,77 @@
+================================================================================
+  🚗 AI CAR FAULT DIAGNOSIS WEB CHATBOT - RUN INSTRUCTIONS
+================================================================================
+
+FASTEST WAY TO RUN (Choose one):
+
+1. OPTION A - PowerShell (Windows - Recommended)
+   ────────────────────────────────────────────
+   Open PowerShell in this folder and run:
+   
+   .\run_web.ps1
+   
+   Then open browser to: http://localhost:5000
+
+2. OPTION B - Command Prompt (Windows)
+   ───────────────────────────────────
+   Open Command Prompt in this folder and run:
+   
+   run_web.bat
+   
+   Then open browser to: http://localhost:5000
+
+3. OPTION C - Manual (Any OS)
+   ───────────────────────
+   Open terminal/PowerShell and run:
+   
+   python app.py
+   
+   Then open browser to: http://localhost:5000
+
+================================================================================
+
+WHAT HAPPENS:
+
+✓ Flask server starts (you'll see startup messages)
+✓ Server runs on http://localhost:5000
+✓ Open that URL in your web browser
+✓ Chat interface loads automatically
+✓ Start diagnosing your car!
+
+================================================================================
+
+STOPPING THE SERVER:
+
+Press: Ctrl + C (in the terminal)
+
+================================================================================
+
+FIRST TIME ONLY - Install Flask:
+
+If you see "Module not found: flask" error, run this first:
+
+pip install flask flask-cors
+
+Then try again with one of the options above.
+
+================================================================================
+
+NEED HELP?
+
+- Read "START_WEB_CHATBOT.md" for detailed guide
+- Check "WEB_SETUP.md" for troubleshooting
+- Read "README.md" for system information
+
+================================================================================
+
+Quick URL Reference:
+- Local: http://localhost:5000
+- Mobile on same network: http://<your-computer-ip>:5000
+
+To find computer IP: ipconfig (in terminal)
+
+================================================================================
+
+DONE! Enjoy your AI Car Fault Diagnosis Chatbot! 🚗✨
+
+================================================================================

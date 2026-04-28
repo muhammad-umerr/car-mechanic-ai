@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Fault Diagnosis AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">AI</div>
+                <div>
+                    <h1>Car Fault Diagnosis AI</h1>
+                    <p>Minimal chat interface for symptom-based vehicle diagnosis</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-btn" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme">D</button>
+                <button class="ghost-btn" type="button" onclick="clearChat()">Reset</button>
+            </div>
+        </header>
+
+        <main class="chat-panel">
+            <div class="chat-feed" id="chatMessages">
+                <div class="message assistant">
+                    <div class="bubble">
+                        <p>Hi, I'm your car fault assistant.</p>
+                        <p>Describe the problem, or open the symptom list to diagnose faster.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prompt-row" id="suggestions"></div>
+
+            <footer class="composer">
+                <button class="composer-chip" type="button" onclick="showSymptomsList()">Pick symptoms</button>
+                <textarea id="userInput" rows="1" placeholder="Describe what's happening with the car..." onkeydown="handleKeyPress(event)"></textarea>
+                <button class="send-btn" type="button" onclick="sendMessage()">Send</button>
+            </footer>
+        </main>
+
+        <div id="symptomModal" class="modal" aria-hidden="true">
+            <div class="modal-card">
+                <div class="modal-head">
+                    <h2>Select Symptoms</h2>
+                    <button class="icon-btn" type="button" onclick="closeSymptomModal()" aria-label="Close">?</button>
+                </div>
+
+                <input type="text" id="symptomSearch" placeholder="Search symptoms..." onkeyup="filterSymptoms()">
+                <div class="symptoms-list" id="symptomsList"></div>
+
+                <div class="modal-actions">
+                    <button class="ghost-btn" type="button" onclick="closeSymptomModal()">Cancel</button>
+                    <button class="send-btn" type="button" onclick="confirmSymptomSelection()">Diagnose</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js', v='20260425-2') }}"></script>
+</body>
+</html>
