@@ -2,7 +2,7 @@
 
 ## Install
 ```powershell
-cd "C:\Users\umerm\Desktop\AI Project"
+cd "C:\Users\umerm\Desktop\car-mechanic-ai"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -10,7 +10,7 @@ pip install -r requirements.txt
 
 ## Run the CLI
 ```powershell
-python 1.py
+python launcher.py
 ```
 
 ## Run the web app

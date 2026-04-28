@@ -235,7 +235,7 @@ def get_user_symptoms() -> Dict[str, int]:
     Returns:
         Dictionary of symptoms with 0 or 1 values
     """
-    from predict import FaultDiagnosticSystem
+    from src.core.predict import FaultDiagnosticSystem
     
     symptoms_info = FaultDiagnosticSystem.get_symptom_list()
     all_symptoms = {key: 0 for key in symptoms_info.keys()}
@@ -352,7 +352,7 @@ def display_menu() -> str:
 
 def display_symptoms_list() -> None:
     """Display list of available symptoms with categories."""
-    from predict import FaultDiagnosticSystem
+    from src.core.predict import FaultDiagnosticSystem
     
     symptoms_info = FaultDiagnosticSystem.get_symptom_list()
     

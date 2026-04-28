@@ -10,13 +10,13 @@ An AI-powered vehicle symptom checker that predicts likely mechanical faults fro
 
 ## Project structure
 ```text
-1.py                 Quick CLI entry point
-main.py              CLI menu app
-app.py               Flask web app
-dataset.py           Synthetic dataset generator
-train_model.py       Model training and saving
-predict.py           Inference and diagnosis logic
-utils.py             CLI helpers and fuzzy matching
+launcher.py          Root CLI launcher
+src/cli/main.py      CLI menu app
+src/web/app.py       Flask web app
+src/core/dataset.py  Synthetic dataset generator
+src/core/train_model.py Model training and saving
+src/core/predict.py  Inference and diagnosis logic
+src/core/utils.py    CLI helpers and fuzzy matching
 templates/index.html Web chat UI
 static/              Front-end styles and JavaScript
 models/              Saved model files
@@ -26,7 +26,7 @@ data/                Generated datasets
 ## Run the app
 ### CLI
 ```powershell
-python 1.py
+python launcher.py
 ```
 
 ### Web app

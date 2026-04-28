@@ -16,7 +16,7 @@ This project includes a Flask chatbot UI for car fault diagnosis.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python app.py
+python -m src.web.app
 ```
 
 ## UI features

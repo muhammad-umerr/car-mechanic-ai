@@ -24,7 +24,7 @@ FASTEST WAY TO RUN (Choose one):
    ───────────────────────
    Open terminal/PowerShell and run:
    
-   python app.py
+   python -m src.web.app
    
    Then open browser to: http://localhost:5000
 

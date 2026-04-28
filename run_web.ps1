@@ -30,7 +30,7 @@ Write-Host "? Installing/updating dependencies..." -ForegroundColor Green
 
 if (-not (Test-Path $ModelPath)) {
     Write-Host "??  Models not found. Training models..." -ForegroundColor Yellow
-    & $VenvPython (Join-Path $ProjectRoot 'train_model.py')
+    & $VenvPython -m src.core.train_model
     Write-Host ""
 }
 
@@ -38,7 +38,7 @@ Write-Host "? Starting Flask server..." -ForegroundColor Green
 Write-Host "? Open browser to: http://localhost:5000" -ForegroundColor Green
 Write-Host ""
 
-& $VenvPython (Join-Path $ProjectRoot 'app.py')
+& $VenvPython -m src.web.app
 
 # Keep window open if script closes unexpectedly
 $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")

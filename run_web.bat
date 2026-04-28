@@ -20,7 +20,11 @@ if exist ".venv\Scripts\python.exe" (
 echo Installing dependencies...
 ".venv\Scripts\python.exe" -m pip install --upgrade pip
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+if not exist "models\random_forest_model.pkl" (
+	echo Models not found. Training models...
+	".venv\Scripts\python.exe" -m src.core.train_model
+)
 echo Starting Flask server...
 echo.
-".venv\Scripts\python.exe" app.py
+".venv\Scripts\python.exe" -m src.web.app
 pause

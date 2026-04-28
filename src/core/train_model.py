@@ -18,7 +18,7 @@ from sklearn.metrics import (
     f1_score,
     classification_report,
 )
-from dataset import create_synthetic_dataset, get_fault_names
+from src.core.dataset import create_synthetic_dataset, get_fault_names
 
 
 class ModelTrainer:

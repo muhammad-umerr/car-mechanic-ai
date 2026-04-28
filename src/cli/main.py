@@ -4,9 +4,9 @@ Main application module for the AI-Based Car Fault Diagnosis System
 
 import os
 import sys
-from predict import FaultDiagnosticSystem
-from train_model import train_and_save_models
-from utils import (
+from src.core.predict import FaultDiagnosticSystem
+from src.core.train_model import train_and_save_models
+from src.core.utils import (
     create_directories,
     get_user_symptoms,
     display_menu,
@@ -74,7 +74,7 @@ class DiagnosisApp:
 
             # Check if any symptoms were selected
             if sum(symptoms.values()) == 0:
-                print("\n⚠️  No symptoms selected. Unable to provide diagnosis.")
+                print("\n⚠︝  No symptoms selected. Unable to provide diagnosis.")
                 return
 
             # Perform diagnosis
@@ -162,7 +162,7 @@ def main():
         app = DiagnosisApp()
         app.main_menu()
     except KeyboardInterrupt:
-        print("\n\n⚠️  Application interrupted by user")
+        print("\n\n⚠︝  Application interrupted by user")
         sys.exit(0)
     except Exception as e:
         print(f"\n❌ Fatal error: {e}")

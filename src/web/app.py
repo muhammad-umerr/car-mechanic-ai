@@ -8,10 +8,15 @@ import sys
 from datetime import datetime
 from flask import Flask, render_template, request, jsonify
 from flask_cors import CORS
-from predict import FaultDiagnosticSystem
-from utils import find_similar_symptom
-from dataset import SYMPTOMS, get_fault_names
+from src.core.predict import FaultDiagnosticSystem
+from src.core.utils import find_similar_symptom
+from src.core.dataset import SYMPTOMS, get_fault_names
 import secrets
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates')
+STATIC_DIR = os.path.join(BASE_DIR, 'static')
+MODEL_PATH = os.path.join(BASE_DIR, 'models', 'random_forest_model.pkl')
 
 try:
     if hasattr(sys.stdout, "reconfigure"):
@@ -21,7 +26,7 @@ try:
 except Exception:
     pass
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=TEMPLATES_DIR, static_folder=STATIC_DIR)
 app.secret_key = secrets.token_hex(16)
 CORS(app)
 
@@ -33,7 +38,7 @@ def init_diagnostic_system():
     """Initialize the diagnostic system on app startup"""
     global diagnostic_system, symptoms_info
     try:
-        diagnostic_system = FaultDiagnosticSystem("models/random_forest_model.pkl")
+        diagnostic_system = FaultDiagnosticSystem(MODEL_PATH)
         symptoms_info = SYMPTOMS
         print("[OK] Diagnostic system initialized")
         print(f"[OK] Loaded {len(symptoms_info)} symptoms")

@@ -6,7 +6,7 @@ import os
 import joblib
 import pandas as pd
 import numpy as np
-from dataset import get_symptom_names, get_fault_names, SYMPTOMS
+from src.core.dataset import get_symptom_names, get_fault_names, SYMPTOMS
 
 
 class FaultDiagnosticSystem:
